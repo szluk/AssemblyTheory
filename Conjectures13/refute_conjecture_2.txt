@@ -1,0 +1,73 @@
+Counterexample to Conjecture 2 of Lukaszyk & Masierak, Mathematics 2026, 14, 2950
+==============================================================================
+PAIR T = {77, 83}
+ASI(77) = 8: 4 shortest addition chains, 4 optimal plans
+  P1: 2=1+1, 4=2+2, 8=4+4, 9=1+8, 17=8+9, 34=17+17, 43=9+34, 77=34+43
+  P2: 2=1+1, 4=2+2, 8=4+4, 9=1+8, 17=8+9, 34=17+17, 68=34+34, 77=9+68
+  P3: 2=1+1, 4=2+2, 5=1+4, 9=4+5, 18=9+9, 36=18+18, 41=5+36, 77=36+41
+  P4: 2=1+1, 4=2+2, 5=1+4, 9=4+5, 18=9+9, 36=18+18, 72=36+36, 77=5+72
+ASI(83) = 8: 4 shortest addition chains, 4 optimal plans
+  Q1: 2=1+1, 4=2+2, 8=4+4, 16=8+8, 17=1+16, 33=16+17, 50=17+33, 83=33+50
+  Q2: 2=1+1, 4=2+2, 8=4+4, 16=8+8, 17=1+16, 33=16+17, 66=33+33, 83=17+66
+  Q3: 2=1+1, 3=1+2, 5=2+3, 10=5+5, 20=10+10, 40=20+20, 43=3+40, 83=40+43
+  Q4: 2=1+1, 3=1+2, 5=2+3, 10=5+5, 20=10+10, 40=20+20, 80=40+40, 83=3+80
+
+All pairings: identified step vertices | clashes | size of the union
+  P1 u Q1: identified [2, 4, 8] | clashes [17] | size 13
+  P1 u Q2: identified [2, 4, 8] | clashes [17] | size 13
+  P1 u Q3: identified [2] | clashes [43] | size 15
+  P1 u Q4: identified [2] | clashes [] | size 15
+  P2 u Q1: identified [2, 4, 8] | clashes [17] | size 13
+  P2 u Q2: identified [2, 4, 8] | clashes [17] | size 13
+  P2 u Q3: identified [2] | clashes [] | size 15
+  P2 u Q4: identified [2] | clashes [] | size 15
+  P3 u Q1: identified [2, 4] | clashes [] | size 14
+  P3 u Q2: identified [2, 4] | clashes [] | size 14
+  P3 u Q3: identified [2] | clashes [5] | size 15
+  P3 u Q4: identified [2] | clashes [5] | size 15
+  P4 u Q1: identified [2, 4] | clashes [] | size 14
+  P4 u Q2: identified [2, 4] | clashes [] | size 14
+  P4 u Q3: identified [2] | clashes [5] | size 15
+  P4 u Q4: identified [2] | clashes [5] | size 15
+
+|MOJAS| = 13, attained by 4 unions
+  MOJAS 1:
+    plan of 77: 2=1+1, 4=2+2, 8=4+4, 9=1+8, 17a=8+9, 34=17a+17a, 43=9+34, 77=34+43
+    plan of 83: 2=1+1, 4=2+2, 8=4+4, 16=8+8, 17b=1+16, 33=16+17b, 50=17b+33, 83=33+50
+    copies of 17: 17a assembled in 5 steps, 17b assembled in 5 steps
+  MOJAS 2:
+    plan of 77: 2=1+1, 4=2+2, 8=4+4, 9=1+8, 17a=8+9, 34=17a+17a, 43=9+34, 77=34+43
+    plan of 83: 2=1+1, 4=2+2, 8=4+4, 16=8+8, 17b=1+16, 33=16+17b, 66=33+33, 83=17b+66
+    copies of 17: 17a assembled in 5 steps, 17b assembled in 5 steps
+  MOJAS 3:
+    plan of 77: 2=1+1, 4=2+2, 8=4+4, 9=1+8, 17a=8+9, 34=17a+17a, 68=34+34, 77=9+68
+    plan of 83: 2=1+1, 4=2+2, 8=4+4, 16=8+8, 17b=1+16, 33=16+17b, 50=17b+33, 83=33+50
+    copies of 17: 17a assembled in 5 steps, 17b assembled in 5 steps
+  MOJAS 4:
+    plan of 77: 2=1+1, 4=2+2, 8=4+4, 9=1+8, 17a=8+9, 34=17a+17a, 68=34+34, 77=9+68
+    plan of 83: 2=1+1, 4=2+2, 8=4+4, 16=8+8, 17b=1+16, 33=16+17b, 66=33+33, 83=17b+66
+    copies of 17: 17a assembled in 5 steps, 17b assembled in 5 steps
+|SOJAS| = 14, attained by 4 unions
+  SOJAS 1:
+    plan of 77: 2=1+1, 4=2+2, 5=1+4, 9=4+5, 18=9+9, 36=18+18, 41=5+36, 77=36+41
+    plan of 83: 2=1+1, 4=2+2, 8=4+4, 16=8+8, 17=1+16, 33=16+17, 50=17+33, 83=33+50
+  SOJAS 2:
+    plan of 77: 2=1+1, 4=2+2, 5=1+4, 9=4+5, 18=9+9, 36=18+18, 41=5+36, 77=36+41
+    plan of 83: 2=1+1, 4=2+2, 8=4+4, 16=8+8, 17=1+16, 33=16+17, 66=33+33, 83=17+66
+  SOJAS 3:
+    plan of 77: 2=1+1, 4=2+2, 5=1+4, 9=4+5, 18=9+9, 36=18+18, 72=36+36, 77=5+72
+    plan of 83: 2=1+1, 4=2+2, 8=4+4, 16=8+8, 17=1+16, 33=16+17, 50=17+33, 83=33+50
+  SOJAS 4:
+    plan of 77: 2=1+1, 4=2+2, 5=1+4, 9=4+5, 18=9+9, 36=18+18, 72=36+36, 77=5+72
+    plan of 83: 2=1+1, 4=2+2, 8=4+4, 16=8+8, 17=1+16, 33=16+17, 66=33+33, 83=17+66
+
+|COJAS| = 10; a shortest addition sequence: 1, 2, 4, 8, 16, 24, 25, 50, 75, 77, 83
+
+==============================================================================
+SCAN of all unary pairs 2 <= m < n <= 83
+optimal plans enumerated: 5752
+pairs examined: 3321
+pairs with |MOJAS| != |SOJAS| or without a SOJAS: 1
+  {77, 83}: ASI = 8, 8; |MOJAS| = 13 (4 unions); |SOJAS| = 14 (4 unions)
+==============================================================================
+done in 3 s
