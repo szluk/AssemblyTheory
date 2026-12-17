@@ -8,6 +8,16 @@
 
 > https://doi.org/10.3390/math14162950 (June 2026)
 
+# A Note on ”Assembly Theory: Optimal Joint Assembly Spaces and Assembly Space Energy”
+> Szymon Łukaszyk, Piotr Masierak, Tony Newton, Szymon Tworz
+
+> https://doi.org/10.59973/ipil.482 (December 2026)
+
+# General Assembly Spaces of Assembly Theory and Molecular Assembly Index
+> Wawrzyniec Bieniawski, Szymon Łukaszyk, Piotr Masierak, Szymon Tworz
+
+> https://doi.org/10.20944/preprints202612.1568.v1 (December 2026)
+
 > Version: v1 (30.03.2026) 
 
 > Version: v2 (25.06.2026) - including the second paper
@@ -15,6 +25,8 @@
 > Version: v3 (29.07.2026) - including the multiplicity joint assembly spaces
 
 > Version: v4 (30.07.2026) - including the UNARY_DB_Viewer
+
+> Version: v5 (17.12.2026) - including Conjectures13 (10.59973/ipil.482) and GAS&MAI (10.20944/preprints202612.1568.v1)
 
 ## List of files:
 ---
@@ -58,5 +70,7 @@
 > A folder containing an sqlite database of all assembly plans of all unary strings up to N=1000 along with their parameters and the database browser.
 ---
 * Conjectures13
-> A folder containing code refuting conjectures 1 and 3 of 10.3390/math14162950 paper.
-
+> A folder containing data of the paper 10.59973/ipil.482 refuting Conjectures 1-3 of 10.3390/math14162950 paper.
+---
+* GAS&MAI
+> A folder containing data of the paper 10.20944/preprints202612.1568.v1
