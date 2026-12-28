@@ -1,0 +1,7 @@
+Exact records with matching bounds: 28000
+['forward', 27461, 498, 298, 259, 35, 4]
+['pooled_templates', 27298, 636, 380, 329, 47, 4]
+['both_directions', 28000, 0, 0, 0, 0, 0]
+['named', 27413, 460, 272, 237, 31, 4]
+['named_forward', 27999, 1, 0, 0, 0, 0]
+Shared inventory and forward scores: [[('A08_G_gallus', 369, 40), ('A08_G_gallus', 851, 40)]]

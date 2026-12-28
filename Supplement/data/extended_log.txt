@@ -1,0 +1,30 @@
+AABAABBBABBA 7 [((5, 7, 8, 8, 8, 7, 7), {8}), ((6, 7, 8, 8, 8, 7, 6), {8})]
+AABABBBAABBA 8 [((5, 7, 8, 8, 8, 8, 7), {8}), ((6, 7, 8, 8, 8, 7, 7), {8})]
+AABAAABBAABA 6 [((5, 7, 8, 8, 8, 7, 6), {8, 6}), ((6, 6, 7, 8, 8, 6, 7), {8, 6})]
+AABAABABABAA 7 [((4, 6, 7, 7, 7, 6, 7), {7}), ((4, 5, 6, 7, 7, 7, 7), {7})]
+ABBAAABAAAAAABA 8 [((6, 7, 9, 10, 10, 8, 8), {10}), ((6, 7, 9, 10, 10, 9, 7), {10})]
+ABABABAABAAAAAA 9 [((5, 5, 8, 9, 9, 7, 7), {9}), ((4, 5, 8, 9, 9, 8, 7), {9})]
+AABAABBBBABBBA 8 [((5, 7, 9, 9, 9, 8, 8), {9, 10}), ((6, 7, 9, 9, 9, 8, 8), {9, 10})]
+AABBBBAABABBBA 9 [((5, 7, 9, 9, 9, 8, 8), {9, 10}), ((6, 7, 9, 9, 9, 8, 8), {9, 10})]
+inv True
+ABBAAABAAAAAABA 1 (7, 9, 11, 12, 12, 10, 9) (7, 9, 11, 12, 12, 11, 9)
+ABBAAABAAAAAABA 2 (14, 18, 22, 25, 25, 20, 18) (14, 18, 22, 25, 25, 22, 18)
+ABBAAABAAAAAABA 7 (49, 63, 77, 90, 90, 70, 63) (49, 63, 77, 90, 90, 77, 63)
+ABABABAABAAAAAA 1 (6, 7, 10, 11, 11, 9, 8) (5, 7, 10, 11, 11, 10, 9)
+ABABABAABAAAAAA 2 (12, 14, 20, 23, 23, 18, 16) (10, 14, 20, 23, 23, 20, 18)
+ABABABAABAAAAAA 7 (42, 49, 70, 83, 83, 63, 56) (35, 49, 70, 83, 83, 70, 63)
+length 2 extended collisions 0 strict classes 0 robust reversals 0
+length 3 extended collisions 0 strict classes 0 robust reversals 0
+length 4 extended collisions 0 strict classes 0 robust reversals 0
+length 5 extended collisions 0 strict classes 0 robust reversals 0
+length 6 extended collisions 0 strict classes 0 robust reversals 0
+length 7 extended collisions 0 strict classes 0 robust reversals 0
+length 8 extended collisions 0 strict classes 0 robust reversals 0
+length 9 extended collisions 0 strict classes 0 robust reversals 0
+length 10 extended collisions 0 strict classes 0 robust reversals 0
+length 11 extended collisions 0 strict classes 0 robust reversals 0
+length 12 extended collisions 0 strict classes 1 robust reversals 0
+length 13 extended collisions 0 strict classes not tested robust reversals 0
+length 14 extended collisions 2 strict classes not tested robust reversals 0
+ABBAAABAAAAAABA 2674440 8 28
+ABABABAABAAAAAA 2674440 9 4458

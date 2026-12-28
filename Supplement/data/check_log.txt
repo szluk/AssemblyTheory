@@ -1,0 +1,6 @@
+AAAABBABBBA 16796 7 (5, 6, 8, 8, 8) (5, 6, 8, 7, 7)
+ABBBAAAABBA 16796 8 (5, 6, 8, 8, 8) (5, 7, 8, 8, 8)
+AABAABBBABBA 58786 7 (5, 7, 8, 8, 8) (6, 7, 8, 8, 8)
+AABABBBAABBA 58786 8 (5, 7, 8, 8, 8) (6, 7, 8, 8, 8)
+varying ASI groups by length: Counter({12: 14, 11: 2})
+varying ASI groups by length: Counter({12: 4})

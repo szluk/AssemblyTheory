@@ -1,0 +1,1 @@
+All groups, non-singletons, varying ASI: 27461 498 298

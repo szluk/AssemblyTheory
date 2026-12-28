@@ -1,0 +1,5 @@
+A05_D_rerio 303 40 40
+A05_D_rerio 882 43 43
+B05_M_jannaschii 680 43 43
+B05_M_jannaschii 706 44 44
+B05_M_jannaschii 787 45 45

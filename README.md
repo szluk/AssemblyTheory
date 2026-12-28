@@ -74,3 +74,6 @@
 ---
 * GAS&MAI
 > A folder containing data of the paper 10.20944/preprints202612.1568.v1
+---
+* Supplement
+> Assembly Index vs. Compression Metrics — Supplementary Data and Code
