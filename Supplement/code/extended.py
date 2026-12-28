@@ -79,7 +79,7 @@ assert (
 )
 assert (asi(H), asi(J), asi(P), asi(Q)) == (8, 9, 8, 9)
 with (D / "extended.csv").open("w", newline="") as out:
-    writer = csv.writer(out)
+    writer = csv.writer(out, lineterminator="\n")
     writer.writerow(
         [
             "word",
@@ -185,7 +185,7 @@ for n in range(2, 15):
     )
 # Count trees exactly by aggregating equal sets of internal words as bit masks.
 out = (D / "trees15.csv").open("w", newline="")
-writer = csv.writer(out)
+writer = csv.writer(out, lineterminator="\n")
 writer.writerow(["word", "distinct_internal_words", "tree_count"])
 for w in [P, Q]:
     ids = {

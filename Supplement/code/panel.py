@@ -33,7 +33,7 @@ def main(check=True):
         groups[u, spectrum(s), z].append((int(i["k"]), a))
     assert len(pre) == 28 and sum(map(len, groups.values())) == 28000
     with open(D / "collisions.csv", "w", newline="") as f:
-        o = csv.writer(f)
+        o = csv.writer(f, lineterminator="\n")
         o.writerow(
             [
                 "source",

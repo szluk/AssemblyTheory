@@ -1,0 +1,8 @@
+          forward_28  backward_28  forward_25_templates  pooled_backward  sd_panel  sd_within
+LZ76          0.1193       0.1203                0.1173           0.8333    2.2198     0.9970
+LZ77          0.2004       0.2154                0.1959           0.8582    3.2193     1.3001
+LZW          -0.0007       0.0166               -0.0010           0.8629    3.1771     0.8971
+RePair        0.4613       0.4521                0.4679           0.9302    4.4561     1.2249
+Sequitur      0.3220       0.3108                0.3210           0.8996    4.3330     1.4794
+ASI              NaN          NaN                   NaN              NaN    3.8328     0.8739
+Backward LZW mean 0.0166 draws at least as large 1075 of 200000, unadjusted p 0.0054

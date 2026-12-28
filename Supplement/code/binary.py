@@ -8,7 +8,7 @@ from exact import inventory, solve
 def main():
     out = Path(__file__).resolve().parents[1] / "data" / "binary.csv"
     with out.open("w", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(
             [
                 "word",

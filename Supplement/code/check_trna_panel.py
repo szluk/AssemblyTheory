@@ -44,7 +44,7 @@ for i in rows("M2b.csv"):
         g[j].append((u, k, a))
 assert not bounds and len(seen) == 28000
 with open(D / "panel_checks.csv", "w", newline="") as out:
-    w = csv.writer(out)
+    w = csv.writer(out, lineterminator="\n")
     w.writerow(
         [
             "comparison",
@@ -68,7 +68,7 @@ with open(D / "panel_checks.csv", "w", newline="") as out:
         if name == "named_forward":
             print("Shared inventory and forward scores:", multi)
 with open(D / "named_groups.csv", "w", newline="") as out:
-    w = csv.writer(out)
+    w = csv.writer(out, lineterminator="\n")
     w.writerow(["source", "shuffle_ids", "ASI_values"])
     for v in groups[3].values():
         if len(v) > 1:

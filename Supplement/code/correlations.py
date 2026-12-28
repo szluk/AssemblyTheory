@@ -24,8 +24,10 @@ def summarise(d, key):
 
 by = summarise(b, "source")
 assert by.notna().all().all()
-by.to_csv(D / "rho_by_source.csv", index_label="source")
-summarise(a[a.n >= 7], "n").to_csv(D / "rho_binary_7_12.csv", index_label="length")
+by.to_csv(D / "rho_by_source.csv", index_label="source", lineterminator="\n")
+summarise(a[a.n >= 7], "n").to_csv(
+    D / "rho_binary_7_12.csv", index_label="length", lineterminator="\n"
+)
 # Midranks in each length stratum, centred before pooling.
 length = b.groupby("n")[cols].rank(method="average")
 length -= length.groupby(b.n).transform("mean")
@@ -56,7 +58,7 @@ for j in range(100):
 tab["extreme"] = counts
 tab["p_two_sided"] = (counts + 1) / 10001
 tab["p_bonferroni"] = np.minimum(1, 5 * tab.p_two_sided)
-tab.to_csv(D / "rho_summary.csv", index_label="score")
+tab.to_csv(D / "rho_summary.csv", index_label="score", lineterminator="\n")
 print(
     tab.to_string(),
     by.LZW.describe(),

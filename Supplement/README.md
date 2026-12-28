@@ -1,6 +1,21 @@
 # Assembly theory: identical repeats, different assembly indices
 
-Supplementary data and reproducibility code | Szymon Tworz and Wawrzyniec Bieniawski | Dom Zatorski Scientific Foundation
+Supplementary data and reproducibility code | Szymon Tworz and Wawrzyniec Bieniawski
+
+## Where to find what
+
+| In the article | Data | Scripts in code/ |
+|---|---|---|
+| Table 1, Theorems 1 and 2, first collisions | binary.csv, search_log.txt, check_log.txt | binary.py, check.py |
+| Table 2 | rank_reversal.csv, bracketings.csv | rank.py |
+| Table 3, pairs of length 14 and 15 | extended.csv, trees15.csv, extended_log.txt | extended.py |
+| tRNA sources and shuffles | sources.csv, templates.csv, M2b.csv, regeneration_log.txt | regenerate.py |
+| Table 4 and the group counts of Section 5 | collisions.csv, panel_checks.csv, named_groups.csv, panel_log.txt, review_checks.txt | panel.py, check_trna_panel.py |
+| ASI of the shuffles | asi_bounds.csv, milp_log.txt, milp_sample.csv | milp_check.py, milp_sample.py |
+| Table 5, Figures 3 and 4 | rho_summary.csv, rho_by_source.csv, rho_binary_7_12.csv, correlations_log.txt | correlations.py |
+| Other statements of Section 6 | correlation_checks.csv, correlation_checks_log.txt | correlation_checks.py |
+
+The conventions of all scores are in code/scores.py and, for LZ78, non-overlapping LZ77 and Re-Pair ties, in code/extended.py. SHA256SUMS lists the checksums of all files except itself and .gitattributes, which keeps Git from changing line endings.
 
 ## Panel provenance and checks
 
@@ -10,20 +25,21 @@ All analyses use the stored sequences and zero-based shuffle indices. From the e
     python code/panel.py
     python code/check_trna_panel.py
     python code/milp_check.py
+    python code/milp_sample.py
 
-The first command regenerates every word in data/M2b.csv and checks the order within each source. The second rescans all five forward scores. The third checks the recorded bounds and the alternative groupings, including reverse scores. The last requires NumPy and SciPy with scipy.optimize.milp and solves the five examples discussed in Section 5. The other three commands use the standard library. For full numerical recomputation use python code/milp_check.py --all. This can take substantially longer.
+The first command regenerates every word in data/M2b.csv and checks the order within each source. The second rescans all five forward scores. The third checks the recorded bounds and the alternative groupings, including reverse scores. The last two require NumPy and SciPy with scipy.optimize.milp. milp_check.py solves the three shuffles of Table 4 and two further shuffles of A05. milp_sample.py solves 560 shuffles, 20 drawn at random from each source with a fixed seed, and writes data/milp_sample.csv. All 560 agree with the stored ASI. It takes about half an hour on one core. The other three commands use the standard library. For full numerical recomputation use python code/milp_check.py --all. This can take substantially longer.
 
 ### Sequence selection
 
-data/sources.csv contains source IDs, taxa, versioned mitochondrial RefSeq accessions or GtRNAdb representative identifiers and loci, database links, retrieval dates, seeds and the exact templates used. Identifier mapping was recovered from the project acquisition log step1_run.log and the genome directory list in common.py. Sequences were checked against the archived structures.csv and the panel templates. The date 2026-12-18 comes from the acquisition report. The accession for an A record identifies the mitochondrial genome. B identifiers are local to the specified genome directory. A representative locus need not be the only copy.
+data/sources.csv contains source IDs, taxa, versioned mitochondrial RefSeq accessions or GtRNAdb representative identifiers and loci, database links, retrieval dates, seeds and the exact templates used. Identifier mapping was recovered from the project acquisition log step1_run.log and the genome directory list in common.py. Sequences were checked against the archived structures.csv and the panel templates. The date 2026-12-18 comes from the acquisition report. The accession for an A record identifies the mitochondrial genome. B identifiers are local to the specified genome directory. A representative locus need not be the only copy. A repeat comparison with NCBI on 27 December 2026 found every A template as a tRNA-Ser feature of its RefSeq record and every B template in a reference genome of its species. The S. cerevisiae gene carries an 18-base intron, which is absent from the template.
 
 A01–A14: extract the strand-oriented Ser(AGY) tRNA feature from the mitochondrial GenBank record returned by NCBI, using the GCU anticodon to distinguish the two serine tRNAs. B01–B14: select Phe-GAA entries in the mature tRNA files from GtRNAdb. Exclude pseudogenes and use high-confidence cytosolic annotations where available. Remove introns and terminal CCA. Select the most common processed sequence, breaking ties by the highest tRNAscan-SE score. B11–B14 share one sequence. The 28 source labels correspond to 25 distinct templates.
 
 ### Shuffle method and provenance of ASI values
 
-code/regenerate.py uses the traversal in the archived nullmodels3.py. Dinucleotides are vertices, and every trinucleotide occurrence is a distinct directed edge. Random walks select last exits leading to the terminal vertex. Randomise the other outgoing edges, then traverse from the original leading dinucleotide. Seed Python's random.Random once per source with the first four bytes of SHA-256 of null|SOURCE_ID|M2b interpreted as a little-endian unsigned integer. The generator reproduces 1,000 successive draws per source. No deduplication or sorting is applied within a source.
+The shuffles are uniformly random Eulerian walks, the method of Altschul and Erickson (1985, doi:10.1093/oxfordjournals.molbev.a040370) in the form for k-letter words with Wilson's algorithm for the last exits, as in uShuffle (Jiang et al. 2008, doi:10.1186/1471-2105-9-192). The implementation is our own. code/regenerate.py uses the traversal in the archived nullmodels3.py. Dinucleotides are vertices, and every trinucleotide occurrence is a distinct directed edge. Random walks select last exits leading to the terminal vertex. Randomise the other outgoing edges, then traverse from the original leading dinucleotide. Seed Python's random.Random once per source with the first four bytes of SHA-256 of null|SOURCE_ID|M2b interpreted as a little-endian unsigned integer. The generator reproduces 1,000 successive draws per source. No deduplication or sorting is applied within a source.
 
-data/asi_bounds.csv is the original run table null_M2b.csv. Join (id,k) to (source,k) in M2b.csv. All 28,000 rows have status exact and matching lower and upper bounds. The original executable and per-word proof traces are not included. Equality of stored bounds checks consistency of the run records. It is not an independent proof of optimality. The independent MILP was rerun for A05 indices 303 and 882 and B05 indices 680, 706 and 787. data/milp_log.txt gives the source, index, feasible value and lower bound. The remaining labels are supplied from the original run.
+ASI of every shuffle was computed with the exact solver KRFAST47, gene variant, version exp-krfast47-genes-20261216. It reports a value only when the proven lower bound equals the cost of an explicit pathway. A separate program verified every pathway. data/asi_bounds.csv is the original run table null_M2b.csv. Join (id,k) to (source,k) in M2b.csv. All 28,000 rows have status exact and matching lower and upper bounds. The original executable and per-word proof traces are not included. Equality of stored bounds checks consistency of the run records. It is not an independent proof of optimality. The independent MILP was rerun for A05 indices 303 and 882 and B05 indices 680, 706 and 787. data/milp_log.txt gives the source, index, feasible value and lower bound. The model was then run on the random sample of 560 shuffles described above. The remaining labels are supplied from the original run.
 
 ### Reading the results
 
@@ -85,10 +101,13 @@ For example the forward LZ76 phrases are L | A | AB | AABB | BAB | BAR and L | A
 
 All biological examples here illustrate finite-string combinatorics. No tests of evolutionary selection, folding, or clinical function are made.
 
-## Optional correlation analysis (v6 correlation variant only)
+## Table 5, Figures 3 and 4 and the rest of Section 6
 
+    python code/correlations.py
+    python code/correlation_checks.py
 
-Table 5 and Figures 3 and 4 use the original v6 panel and binary data. Run python code/correlations.py with pandas 2.2.3 and NumPy 2.3.5 to regenerate data/rho_summary.csv, data/rho_binary_7_12.csv and data/rho_by_source.csv. The figures are embedded in the LaTeX source as TikZ coordinates. Figure 4 uses vertical offsets to separate overlapping points.
+Table 5 and Figures 3 and 4 use data/M2b.csv and data/binary.csv. The first command regenerates data/rho_summary.csv, data/rho_binary_7_12.csv and data/rho_by_source.csv. It was run with pandas 2.2.3 and NumPy 2.3.5, and pandas 3.0.5 with NumPy 2.5.3 gives identical files. The figures are embedded in the LaTeX source as TikZ coordinates. The folder figures/ holds them as PDF and PNG. Figure 4 uses vertical offsets to separate overlapping points.
 
 The length column uses Pearson correlation on centred within-length midranks. The source column is an equal-weight mean of 28 Spearman coefficients. The null randomly relabels ASI within each source under exchangeability of shuffles, retaining the score vectors. The script uses 10,000 two-sided draws with seed 42, plus-one p-values and fivefold Bonferroni adjustment. The binary enumeration is descriptive. These exploratory analyses concern generated controls, not independent samples of organisms.
 
+The second command writes data/correlation_checks.csv. For each score it gives the mean of the 28 source coefficients for forward and for backward reading, the mean over the 25 distinct templates (the four identical sources counted once), the pooled coefficient for backward reading and the standard deviation in the whole panel and within sources (root mean square). It repeats the permutation test for the backward LZW mean with 200,000 draws and seed 1. It also checks that Re-Pair ranks first and LZW last within every source in both reading directions, and that Re-Pair and Sequitur equal ASI for every binary word up to length six.

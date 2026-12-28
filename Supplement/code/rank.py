@@ -44,6 +44,6 @@ for path, fields, data in [
     ("bracketings.csv", ["label", "distinct_internal_words", "tree_count"], hist),
 ]:
     with (D / path).open("w", newline="") as out:
-        writer = csv.writer(out)
+        writer = csv.writer(out, lineterminator="\n")
         writer.writerow(fields)
         writer.writerows(data)
