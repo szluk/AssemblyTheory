@@ -77,3 +77,6 @@
 ---
 * Supplement
 > Assembly Index vs. Compression Metrics — Supplementary Data and Code
+---
+* NIST_COCONUT_PUBCHEM
+> List of analyzed compounds from NIST SRD, COCONUT 2.0, and PUBCHEM datasets.
