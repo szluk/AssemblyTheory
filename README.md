@@ -18,6 +18,13 @@
 
 > https://doi.org/10.20944/preprints202612.1568.v1 (December 2026)
 
+# Assembly Theory and the Limits of Compression Measures
+> Szymon Tworz, Wawrzyniec Bieniawski
+
+> https://doi.org/10.48550/arXiv.2612.50829
+
+#
+
 > Version: v1 (30.03.2026) 
 
 > Version: v2 (25.06.2026) - including the second paper
@@ -27,6 +34,8 @@
 > Version: v4 (30.07.2026) - including the UNARY_DB_Viewer
 
 > Version: v5 (17.12.2026) - including Conjectures13 (10.59973/ipil.482) and GAS&MAI (10.20944/preprints202612.1568.v1)
+
+> Version: v6 (31.12.2026) - including Supplement (10.48550/arXiv.2612.50829) and NIST_COCONUT_PUBCHEM
 
 ## List of files:
 ---
